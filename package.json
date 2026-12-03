@@ -1,0 +1,26 @@
+{
+  "name": "learn2earn-attendance-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:server:dev\" \"npm:client:dev\" \"npm:worker:dev\"",
+    "server:dev": ".venv\\Scripts\\python.exe -m uvicorn backend.learn2earn.app:app --host 127.0.0.1 --port 4000 --reload",
+    "client:dev": "vite",
+    "worker:dev": ".venv\\Scripts\\python.exe -m backend.learn2earn.worker",
+    "build": "vite build",
+    "db:import-sqlite": ".venv\\Scripts\\python.exe -m backend.learn2earn.import_sqlite",
+    "start": ".venv\\Scripts\\python.exe -m backend.learn2earn.app",
+    "worker": ".venv\\Scripts\\python.exe -m backend.learn2earn.worker"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "vite": "^6.0.7"
+  }
+}
